@@ -1,0 +1,23 @@
+[
+  {
+    "auto_approve": true,
+    "name": "dev",
+    "notes": "Dev deploys auto-approve under policy.",
+    "requires_human_approval": false,
+    "requires_webhook": false
+  },
+  {
+    "auto_approve": true,
+    "name": "staging",
+    "notes": "Staging deploys auto-approve under policy and run the full test suite.",
+    "requires_human_approval": false,
+    "requires_webhook": false
+  },
+  {
+    "auto_approve": false,
+    "name": "prod",
+    "notes": "Production deploys require human approval and an approval.confirmed webhook.",
+    "requires_human_approval": true,
+    "requires_webhook": true
+  }
+]

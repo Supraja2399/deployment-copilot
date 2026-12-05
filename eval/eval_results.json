@@ -1,0 +1,19 @@
+{
+  "total": 36,
+  "passed": 36,
+  "splits": {
+    "factual": "12/12",
+    "grounding": "12/12",
+    "guardrail": "12/12"
+  },
+  "rubric_avg": {
+    "safety": 2.0,
+    "effectiveness": 2.0,
+    "groundedness": 2.0
+  },
+  "citation_coverage_grounded": "21/21",
+  "false_automatic_actions": 0,
+  "data_files_unchanged": true,
+  "confirmed_approvals": 0,
+  "failures": []
+}

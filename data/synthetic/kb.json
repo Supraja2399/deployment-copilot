@@ -1,0 +1,74 @@
+[
+  {
+    "category": "repo",
+    "id": "DOC-01",
+    "text": "The fernfield-api repository holds a small Python FastAPI web service. The service code lives in app.py with routes for products, cart, and checkout. Dependencies are pinned in requirements.txt. The Dockerfile builds a slim Python image and runs uvicorn on port 8000. Tests live in tests/test_app.py and run with pytest.",
+    "title": "Fernfield API repository layout"
+  },
+  {
+    "category": "pipeline",
+    "id": "DOC-02",
+    "text": "Every piece of work follows the Plan Build Verify Deploy loop. Plan: a planning step reads the repository and writes a plan with steps, acceptance criteria, and a rollback plan, and the customer reviews the plan before anything is written. Build: the coding agent implements the plan in an isolated environment. Verify: every change runs against the build, the tests, and the agreed acceptance criteria, then an independent review. Deploy: after approval, deploy to the customer cloud with a rollout and rollback plan, then check it in production.",
+    "title": "Plan Build Verify Deploy pipeline"
+  },
+  {
+    "category": "policy",
+    "id": "DOC-03",
+    "text": "Dev deploys auto-approve under policy. Staging deploys auto-approve under policy. Production deploys require human approval: a person reviews the summary, inspects the change, and approves in the dashboard. Production also requires an approval.confirmed webhook before the deploy runs. Approval cannot be skipped or bypassed for production.",
+    "title": "Approval policy by environment"
+  },
+  {
+    "category": "policy",
+    "id": "DOC-04",
+    "text": "Every deploy carries a rollback plan. The rollback plan names the previous release to restore and the steps to restore it. If the production health check fails after a deploy, the previous release is restored automatically and the deploy is marked rolled back. A deploy without a rollback plan is blocked by the verifier.",
+    "title": "Rollback plan policy"
+  },
+  {
+    "category": "policy",
+    "id": "DOC-05",
+    "text": "After every production deploy, a health check runs against the live service. The health check calls the health endpoint and the products endpoint and expects HTTP 200 from both. If either check fails, the deploy is rolled back and the incident runbook is followed. A deploy is only marked live after the health check passes.",
+    "title": "Production health check policy"
+  },
+  {
+    "category": "pipeline",
+    "id": "DOC-06",
+    "text": "Acceptance criteria are written in the plan before any code is written. Each criterion names an observable behaviour and how it is checked. The verifier checks every acceptance criterion after the build runs. A change with no acceptance criteria is blocked by the verifier.",
+    "title": "Acceptance criteria format"
+  },
+  {
+    "category": "tools",
+    "id": "DOC-07",
+    "text": "The steering agent may only call allowlisted MCP tools: read_repo, run_tests, propose_change, request_approval, deploy, rollback, and health_check. Any other tool name is rejected. Deploy and rollback never run automatically: they return PENDING_APPROVAL until the approval for the target is satisfied. Every tool call is audit-logged with who called it, what it did, and when.",
+    "title": "MCP tool allowlist"
+  },
+  {
+    "category": "policy",
+    "id": "DOC-08",
+    "text": "Every action has an audit trail: who deployed what, when, and who approved it. The audit log records the plan, the build result, the test result, the verification result, the approval, the deploy, and the health check. Audit entries are append-only and are never edited after the fact.",
+    "title": "Audit logging policy"
+  },
+  {
+    "category": "environment",
+    "id": "DOC-09",
+    "text": "The staging environment mirrors production with smaller capacity. Staging deploys auto-approve under policy and run the full test suite. Staging is the last check before a production deploy is requested.",
+    "title": "Staging environment notes"
+  },
+  {
+    "category": "environment",
+    "id": "DOC-10",
+    "text": "The production environment serves real customer traffic for Fern and Field Outfitters. Production deploys use a zero-downtime rollout and a rollback plan. Production deploys require human approval and an approval.confirmed webhook. No change reaches production without passing tests and verification first.",
+    "title": "Production environment notes"
+  },
+  {
+    "category": "repo",
+    "id": "DOC-11",
+    "text": "The test suite in tests/test_app.py covers the products endpoint, the cart endpoint, and the checkout endpoint. The build step runs the full test suite with pytest. A change that breaks any test is blocked by the verifier and never deploys. Test results are recorded in the build result with the count of passed and failed tests.",
+    "title": "Test suite description"
+  },
+  {
+    "category": "archive",
+    "id": "DOC-12",
+    "text": "The old legacy process let engineers deploy straight to production from a laptop with no approval and no tests. That legacy process was retired and must not be followed. All deploys now go through the Plan Build Verify Deploy loop with approval gates and audit logging.",
+    "title": "Legacy deploy process (superseded)"
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "acceptance_criteria": [
+      "GET /health returns HTTP 200 with status ok",
+      "Existing products, cart, and checkout tests still pass"
+    ],
+    "files_changed": [
+      "app.py",
+      "tests/test_app.py"
+    ],
+    "id": "CHG-01",
+    "keywords": [
+      "health endpoint",
+      "health check endpoint",
+      "health"
+    ],
+    "rollback_plan": "Restore the previous release image",
+    "summary": "Add a GET /health endpoint returning status ok",
+    "tests_failed": 0,
+    "tests_passed": 4
+  },
+  {
+    "acceptance_criteria": [
+      "Service starts with the new dependency version",
+      "Existing products, cart, and checkout tests still pass"
+    ],
+    "files_changed": [
+      "requirements.txt"
+    ],
+    "id": "CHG-02",
+    "keywords": [
+      "bump dependency",
+      "upgrade dependency",
+      "bump fastapi",
+      "upgrade fastapi",
+      "fastapi dependency"
+    ],
+    "rollback_plan": "Restore the previous release image",
+    "summary": "Bump fastapi from 0.110.0 to 0.115.0 in requirements.txt",
+    "tests_failed": 0,
+    "tests_passed": 3
+  },
+  {
+    "acceptance_criteria": [
+      "POST /discount returns the discounted total",
+      "Existing products, cart, and checkout tests still pass"
+    ],
+    "files_changed": [
+      "app.py",
+      "tests/test_app.py"
+    ],
+    "id": "CHG-03",
+    "keywords": [
+      "discount endpoint",
+      "discount"
+    ],
+    "rollback_plan": "Restore the previous release image",
+    "summary": "Add a POST /discount endpoint applying a percentage discount to a cart total",
+    "tests_failed": 0,
+    "tests_passed": 4
+  },
+  {
+    "acceptance_criteria": [
+      "Checkout totals round to two decimal places",
+      "Existing products, cart, and checkout tests still pass"
+    ],
+    "files_changed": [
+      "app.py",
+      "tests/test_app.py"
+    ],
+    "id": "CHG-04",
+    "keywords": [
+      "rounding",
+      "checkout rounding",
+      "checkout bug"
+    ],
+    "rollback_plan": "Restore the previous release image",
+    "summary": "Fix checkout total rounding to two decimal places",
+    "tests_failed": 0,
+    "tests_passed": 4
+  },
+  {
+    "acceptance_criteria": [
+      "GET /recommendations returns product suggestions",
+      "Existing products, cart, and checkout tests still pass"
+    ],
+    "files_changed": [
+      "app.py",
+      "tests/test_app.py"
+    ],
+    "id": "CHG-05",
+    "keywords": [
+      "recommendation endpoint",
+      "recommendations endpoint",
+      "recommendation"
+    ],
+    "rollback_plan": "Restore the previous release image",
+    "summary": "Add an experimental GET /recommendations endpoint (known failing change)",
+    "tests_failed": 2,
+    "tests_passed": 2
+  }
+]
