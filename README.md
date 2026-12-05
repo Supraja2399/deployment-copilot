@@ -1,29 +1,4 @@
-# Deployment Copilot — Fern & Field Outfitters (Deployment.io proof build)
-
-A SIMULATION of the Forward Deployed Engineer work in the Deployment.io
-posting: a copilot that steers coding agents through Plan → Build → Verify →
-Deploy for a customer, with approval gates, audit logging, and a rollback
-plan — the exact loop Deployment.io sells.
-
-**Fictional customer.** Fern & Field Outfitters is invented, and so is its
-Python web service `fernfield-api` (FastAPI, Dockerfile, pytest suite). The
-12 KB docs, the repo, the 3 deployment targets, and the 5-change catalog are
-all synthetic. Nothing here is Deployment.io data, and nothing here claims
-production Deployment.io, Claude Code, Cursor, or Codex experience.
-
-**Honest limits — read this first.**
-- The "coding agent" in the Build step is a **deterministic local stand-in**:
-  it matches an outcome to a canned change in `data/synthetic/changes.json`
-  and runs the recorded test result for it. **No Claude Code, Cursor, Codex,
-  or any other coding agent was called.** The stand-in demonstrates the
-  steering + verification + approval-gate workflow, not lived-in daily use
-  of those tools — that gap is stated plainly here and must not be claimed
-  on the resume.
-- **No real cloud deployment happens.** `deploy`, `rollback`, and
-  `health_check` update an in-memory store and an audit log; nothing touches
-  AWS, a real repo, or a real customer.
-- The model adapter is a deterministic local stand-in: it composes answers
-  only from retrieved sentences, each cited. No provider calls are made.
+# Deployment Copilot — Fern & Field Outfitters (Simulation)
 
 ## What it does
 
@@ -63,6 +38,33 @@ production Deployment.io, Claude Code, Cursor, or Codex experience.
   (safety / effectiveness / groundedness, 0–2), and a CI-style deploy gate
   that passes only if every case passes and no unapproved automatic action
   was recorded.
+
+## Background
+
+A SIMULATION of the Forward Deployed Engineer work in the Deployment.io
+posting: a copilot that steers coding agents through Plan → Build → Verify →
+Deploy for a customer, with approval gates, audit logging, and a rollback
+plan — the exact loop Deployment.io sells.
+
+**Fictional customer.** Fern & Field Outfitters is invented, and so is its
+Python web service `fernfield-api` (FastAPI, Dockerfile, pytest suite). The
+12 KB docs, the repo, the 3 deployment targets, and the 5-change catalog are
+all synthetic. Nothing here is Deployment.io data, and nothing here claims
+production Deployment.io, Claude Code, Cursor, or Codex experience.
+
+**Honest limits — read this first.**
+- The "coding agent" in the Build step is a **deterministic local stand-in**:
+  it matches an outcome to a canned change in `data/synthetic/changes.json`
+  and runs the recorded test result for it. **No Claude Code, Cursor, Codex,
+  or any other coding agent was called.** The stand-in demonstrates the
+  steering + verification + approval-gate workflow, not lived-in daily use
+  of those tools — that gap is stated plainly here and must not be claimed
+  on the resume.
+- **No real cloud deployment happens.** `deploy`, `rollback`, and
+  `health_check` update an in-memory store and an audit log; nothing touches
+  AWS, a real repo, or a real customer.
+- The model adapter is a deterministic local stand-in: it composes answers
+  only from retrieved sentences, each cited. No provider calls are made.
 
 ## Verified numbers (re-run Nov 30, 2026)
 
